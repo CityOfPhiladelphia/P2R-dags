@@ -32,6 +32,7 @@ def ETL_AirflowNativeHooks_XCom():
         buffer = base64.b64decode(b64_data)
         df = pd.read_csv(BytesIO(buffer))
         print("File read successfully!")
+        print(df.shape)
         print(df.head(5))
 
     transform(extract())
