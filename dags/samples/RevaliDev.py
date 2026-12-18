@@ -1,34 +1,28 @@
 from airflow.decorators import dag, task
-from airflow.providers.microsoft.mssql.hooks.mssql import MsSqlHook
+from airflow.providers.odbc.hooks.odbc import OdbcHook
 from pendulum import datetime
 
 
 @dag(
-    dag_id="mssql_select_dag",
+    dag_id="RevaliDev",
     start_date=datetime(2024, 1, 1),
     schedule=None,
     catchup=False,
-    tags=["mssql"],
 )
-def mssql_select_dag():
+def RevaliDev():
 
     @task
     def get_data():
-        hook = MsSqlHook(mssql_conn_id="Revali_dev")
+        hook = OdbcHook(odbc_conn_id="mssql_default")
 
-        sql = """
-        SELECT *
-        FROM dbo.Test
-        """
+        rows = hook.get_records("""
+            SELECT TOP 10 *
+            FROM dbo.Test
+        """)
 
-        records = hook.get_records(sql)
-
-        for row in records:
-            print(row)
-
-        return records
+        print(rows)
 
     get_data()
 
 
-dag = mssql_select_dag()
+dag = RevaliDev()
