@@ -13,7 +13,7 @@ def RevaliDev():
 
     @task
     def get_data():
-        hook = OdbcHook(odbc_conn_id="mssql_default")
+        hook = OdbcHook(odbc_conn_id="Revali_dev")
 
         rows = hook.get_records("""
             SELECT TOP 10 *
