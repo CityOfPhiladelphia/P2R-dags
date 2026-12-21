@@ -13,7 +13,8 @@ def RevaliDev():
 
     @task
     def get_data():
-        hook = OdbcHook(odbc_conn_id="Revali_dev")
+        hook = OdbcHook(odbc_conn_id="Revali_dev",
+                       driver="ODBC Driver 18 for SQL Server")
 
         rows = hook.get_records("""
             SELECT TOP 10 *
